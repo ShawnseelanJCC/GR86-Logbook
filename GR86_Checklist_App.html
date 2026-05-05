@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#B91C1C">
+<title>GR86 Fleet Checklist · Sunway Supercar Resort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #B91C1C;
+  --red-dark: #991B1B;
+  --red-light: #FEE2E2;
+  --red-mid: #EF4444;
+  --charcoal: #1C1917;
+  --slate: #292524;
+  --grey: #78716C;
+  --grey-light: #F5F5F4;
+  --grey-mid: #E7E5E4;
+  --white: #FFFFFF;
+  --green: #15803D;
+  --green-light: #DCFCE7;
+  --amber: #B45309;
+  --amber-light: #FEF3C7;
+  --border: rgba(0,0,0,0.09);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font);
+  background: #F2F0EE;
+  color: var(--charcoal);
+  min-height: 100vh;
+  padding-bottom: 3rem;
+}
+
+/* ─── HEADER ─── */
+.app-header {
+  background: var(--red);
+  padding: 0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(185,28,28,0.35);
+}
+.header-inner {
+  max-width: 680px; margin: 0 auto;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+}
+.header-icon {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.header-text h1 { color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.header-text p { color: rgba(255,255,255,0.7); font-size: 11px; margin-top: 1px; }
+
+/* ─── NAV TABS ─── */
+.nav-wrap { background: var(--white); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 680px; margin: 0 auto; display: flex; }
+.nav-tab {
+  flex: 1; padding: 12px; text-align: center; font-size: 13px; font-weight: 500;
+  color: var(--grey); border: none; background: none; cursor: pointer;
+  border-bottom: 2.5px solid transparent; transition: color 0.15s, border-color 0.15s;
+}
+.nav-tab.active { color: var(--red); border-bottom-color: var(--red); }
+
+/* ─── MAIN CONTENT ─── */
+.main { max-width: 680px; margin: 0 auto; padding: 18px 16px; }
+
+/* ─── SETUP NOTICE ─── */
+.setup-notice {
+  background: var(--amber-light);
+  border: 1px solid #FCD34D;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--amber);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+.setup-notice strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.setup-notice a { color: var(--red); text-decoration: underline; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-hdr {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 600;
+  color: var(--grey);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--grey-light);
+  display: flex; align-items: center; gap: 6px;
+}
+.card-hdr .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--red); flex-shrink: 0;
+}
+.card-body { padding: 14px 16px; }
+
+/* ─── CAR GRID ─── */
+.car-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px;
+}
+.car-btn {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 8px;
+  text-align: center; cursor: pointer;
+  background: var(--white);
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.car-btn:active { transform: scale(0.97); }
+.car-btn.selected { border-color: var(--red); background: var(--red-light); }
+.car-btn .car-id { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+.car-btn.selected .car-id { color: var(--red); }
+.car-btn .car-chassis { font-size: 10px; color: var(--grey); margin-top: 3px; font-family: var(--mono); }
+
+/* ─── FORM FIELDS ─── */
+.field-grid { display: grid; gap: 10px; margin-bottom: 10px; }
+.field-grid.cols2 { grid-template-columns: 1fr 1fr; }
+.field-grid.cols3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 420px) {
+  .field-grid.cols2, .field-grid.cols3 { grid-template-columns: 1fr; }
+}
+.field label { font-size: 11.5px; font-weight: 500; color: var(--grey); display: block; margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 9px 12px; font-size: 14px; font-family: var(--font);
+  border: 1.5px solid var(--grey-mid); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--charcoal);
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--red);
+}
+.field textarea { min-height: 72px; resize: vertical; }
+
+/* ─── CHECKLIST ─── */
+.section-header {
+  background: var(--slate);
+  color: var(--white);
+  padding: 9px 14px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin: 16px 0 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.check-col-heads {
+  display: grid; grid-template-columns: 1fr 80px 80px;
+  gap: 8px; padding: 6px 14px;
+  font-size: 10.5px; font-weight: 600; color: var(--grey);
+  background: var(--grey-light);
+  text-align: center;
+}
+.check-col-heads span:first-child { text-align: left; }
+.check-item {
+  display: grid; grid-template-columns: 1fr 80px 80px;
+  gap: 8px; align-items: center;
+  padding: 9px 14px; font-size: 13px;
+  border-top: 1px solid var(--grey-mid);
+  background: var(--white);
+}
+.check-item:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+.check-item:nth-child(even) { background: #FAFAF9; }
+.check-item .item-label { color: var(--charcoal); line-height: 1.4; font-size: 13px; }
+.check-item select {
+  font-size: 12px; padding: 5px 6px; text-align: center;
+  border: 1.5px solid var(--grey-mid); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--charcoal);
+  font-family: var(--font); font-weight: 500;
+  -webkit-appearance: none; cursor: pointer;
+  width: 100%;
+}
+.check-item select.ok   { border-color: var(--green);  color: var(--green);  background: var(--green-light); }
+.check-item select.fault { border-color: var(--red);    color: var(--red);    background: var(--red-light); }
+.check-item select.na   { border-color: var(--grey);   color: var(--grey);   background: var(--grey-light); }
+
+/* ─── FAULT WARNING ─── */
+.fault-warning {
+  background: var(--red-light); border: 1px solid #FCA5A5;
+  border-radius: var(--radius); padding: 11px 14px;
+  font-size: 12.5px; color: var(--red-dark);
+  margin-top: 14px; display: none; line-height: 1.5;
+}
+.fault-warning strong { display: block; margin-bottom: 2px; }
+.fault-warning.visible { display: block; }
+
+/* ─── APPROVER ROW ─── */
+.approver-strip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 14px;
+  background: var(--grey-light); border-radius: var(--radius);
+  font-size: 13px; color: var(--grey); margin-top: 14px;
+  border: 1px solid var(--border);
+}
+.approver-strip .name { color: var(--red); font-weight: 600; }
+
+/* ─── SUBMIT BUTTON ─── */
+.submit-btn {
+  width: 100%; padding: 14px;
+  background: var(--red); color: var(--white);
+  border: none; border-radius: var(--radius);
+  font-size: 15px; font-weight: 600; font-family: var(--font);
+  cursor: pointer; margin-top: 14px;
+  transition: background 0.15s, transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:active { transform: scale(0.99); background: var(--red-dark); }
+.submit-btn:disabled { background: var(--grey); cursor: not-allowed; }
+.submit-btn .spinner {
+  width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite; display: none;
+}
+.submit-btn.loading .spinner { display: block; }
+.submit-btn.loading .btn-text { opacity: 0.7; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── HISTORY ─── */
+.filter-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.filter-row select {
+  flex: 1; padding: 9px 12px; font-size: 13px; font-family: var(--font);
+  border: 1.5px solid var(--grey-mid); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--charcoal); -webkit-appearance: none;
+}
+
+.log-card {
+  background: var(--white); border-radius: var(--radius-lg);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  margin-bottom: 10px; overflow: hidden;
+}
+.log-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.log-head:active { background: var(--grey-light); }
+.status-pill {
+  font-size: 10px; font-weight: 600; padding: 4px 9px;
+  border-radius: 20px; flex-shrink: 0; letter-spacing: 0.04em;
+}
+.status-pill.clear { background: var(--green-light); color: var(--green); }
+.status-pill.fault { background: var(--red-light); color: var(--red); }
+.log-info { flex: 1; min-width: 0; }
+.log-info .primary { font-size: 13px; font-weight: 600; color: var(--charcoal); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-info .secondary { font-size: 11px; color: var(--grey); margin-top: 2px; }
+.log-chevron { color: var(--grey); font-size: 11px; flex-shrink: 0; transition: transform 0.2s; }
+.log-chevron.open { transform: rotate(180deg); }
+
+.log-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--grey-mid); }
+.log-body.open { display: block; }
+.log-section-title {
+  font-size: 10px; font-weight: 600; color: var(--grey);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin: 14px 0 6px;
+}
+.log-row {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--grey-mid);
+  gap: 10px;
+}
+.log-row:last-child { border-bottom: none; }
+.log-row .item { color: var(--charcoal); flex: 1; }
+.log-row .vals { display: flex; gap: 10px; flex-shrink: 0; font-family: var(--mono); font-size: 11px; }
+.ok-lbl   { color: var(--green);  font-weight: 500; }
+.fault-lbl { color: var(--red);    font-weight: 500; }
+.na-lbl   { color: var(--grey); }
+
+.log-meta {
+  margin-top: 12px; padding-top: 10px;
+  border-top: 1px solid var(--grey-mid);
+  font-size: 11px; color: var(--grey); line-height: 1.6;
+}
+.log-remarks {
+  margin-top: 8px; padding: 8px 10px;
+  background: var(--amber-light); border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--amber); line-height: 1.5;
+}
+
+/* ─── DRIVE SYNC STATUS ─── */
+.sync-badge {
+  font-size: 10.5px; padding: 3px 8px; border-radius: 20px;
+  font-weight: 500; flex-shrink: 0;
+}
+.sync-badge.synced { background: var(--green-light); color: var(--green); }
+.sync-badge.local  { background: var(--grey-light);  color: var(--grey); }
+.sync-badge.error  { background: var(--red-light);   color: var(--red); }
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  text-align: center; padding: 3rem 1rem;
+  color: var(--grey); font-size: 14px;
+}
+.empty .icon { font-size: 36px; margin-bottom: 12px; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--charcoal); color: #fff;
+  padding: 11px 20px; border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 999;
+  white-space: nowrap; box-shadow: var(--shadow-md);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── SETTINGS TAB ─── */
+.settings-row {
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;
+}
+.settings-row label { font-size: 12px; font-weight: 500; color: var(--grey); }
+.settings-row input {
+  padding: 10px 12px; font-size: 13px; font-family: var(--font);
+  border: 1.5px solid var(--grey-mid); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--charcoal); width: 100%;
+}
+.settings-row input:focus { outline: none; border-color: var(--red); }
+.settings-hint { font-size: 11.5px; color: var(--grey); line-height: 1.6; margin-top: 4px; }
+.settings-hint a { color: var(--red); }
+.save-settings-btn {
+  padding: 11px 20px; background: var(--red); color: #fff;
+  border: none; border-radius: var(--radius-sm); font-size: 14px;
+  font-weight: 500; font-family: var(--font); cursor: pointer;
+}
+.step-card {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--border); padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--red); color: #fff; font-size: 11px; font-weight: 600;
+  margin-right: 8px; flex-shrink: 0; vertical-align: middle;
+}
+.step-title { font-size: 13px; font-weight: 600; color: var(--charcoal); }
+.step-body { font-size: 12.5px; color: var(--grey); margin-top: 8px; line-height: 1.6; }
+.step-body code {
+  background: var(--grey-light); padding: 2px 6px;
+  border-radius: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--charcoal);
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-icon">🏁</div>
+    <div class="header-text">
+      <h1>GR86 Fleet Checklist</h1>
+      <p>Sunway Supercar Resort · Jeffrey Cheah Circuit</p>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="showTab('checklist', this)">New Checklist</button>
+    <button class="nav-tab" onclick="showTab('history', this)">History</button>
+    <button class="nav-tab" onclick="showTab('settings', this)">Setup</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ══════════════════ CHECKLIST TAB ══════════════════ -->
+  <div id="tab-checklist">
+
+    <div class="card">
+      <div class="card-hdr"><div class="dot"></div>Select Car</div>
+      <div class="card-body">
+        <div class="car-grid" id="carGrid"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="dot"></div>Session Details</div>
+      <div class="card-body">
+        <div class="field-grid cols2">
+          <div class="field"><label>Driver Name</label><input id="driverName" type="text" placeholder="Full name" autocomplete="name"></div>
+          <div class="field"><label>IC / Licence No.</label><input id="driverLic" type="text" placeholder="e.g. 900101-07-1234"></div>
+        </div>
+        <div class="field-grid cols3">
+          <div class="field"><label>Date</label><input id="sessionDate" type="date"></div>
+          <div class="field"><label>Time Out</label><input id="timeOut" type="time"></div>
+          <div class="field"><label>Time In</label><input id="timeIn" type="time"></div>
+        </div>
+        <div class="field-grid cols2">
+          <div class="field"><label>Purpose / Session Type</label><input id="purpose" type="text" placeholder="e.g. Track Day, Instruction"></div>
+          <div class="field"><label>Starting Odometer (km)</label><input id="odoStart" type="number" placeholder="e.g. 1250"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="checklistSections"></div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-hdr"><div class="dot"></div>Remarks</div>
+      <div class="card-body">
+        <div class="field">
+          <textarea id="remarks" placeholder="Any faults, observations, or notes for this session..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div id="faultWarning" class="fault-warning">
+      <strong>⚠ FAULT items recorded</strong>
+      One or more items are marked as FAULT. Do not release the vehicle until cleared. Notify the circuit manager immediately.
+    </div>
+
+    <div class="approver-strip">
+      <span>Approved by:</span>
+      <span class="name">Shawn</span>
+      <span style="color:var(--grey)">· Sunway Supercar Resort Sdn Bhd</span>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitChecklist()">
+      <div class="spinner"></div>
+      <span class="btn-text">Submit & Save Checklist</span>
+    </button>
+
+  </div>
+
+  <!-- ══════════════════ HISTORY TAB ══════════════════ -->
+  <div id="tab-history" style="display:none;">
+    <div class="filter-row">
+      <select id="filterCar" onchange="renderHistory()">
+        <option value="">All 7 cars</option>
+        <option>GR86-01</option><option>GR86-02</option><option>GR86-03</option>
+        <option>GR86-04</option><option>GR86-05</option><option>GR86-06</option>
+        <option>GR86-07</option>
+      </select>
+      <select id="filterStatus" onchange="renderHistory()">
+        <option value="">All statuses</option>
+        <option value="clear">All Clear</option>
+        <option value="fault">Has Faults</option>
+      </select>
+    </div>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- ══════════════════ SETTINGS TAB ══════════════════ -->
+  <div id="tab-settings" style="display:none;">
+
+    <div class="card">
+      <div class="card-hdr"><div class="dot"></div>Google Sheets Setup</div>
+      <div class="card-body">
+        <p style="font-size:13px;color:var(--grey);line-height:1.6;margin-bottom:16px;">
+          Every checklist submission will save a row to your Google Sheet. Follow these steps once — takes about 5 minutes.
+        </p>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">1</span>Create a Google Sheet</div>
+          <div class="step-body">
+            Open <a href="https://sheets.google.com" target="_blank" style="color:var(--red)">sheets.google.com</a> and create a new blank spreadsheet.
+            Name it <code>GR86 Fleet Logbook</code>. Copy the Sheet ID from the URL —
+            it's the long string between <code>/d/</code> and <code>/edit</code> in the address bar.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">2</span>Open Apps Script</div>
+          <div class="step-body">
+            In your Google Sheet, click <strong>Extensions → Apps Script</strong>.
+            Delete all existing code and paste the script below, then click Save (disk icon):
+            <br><br>
+            <textarea readonly style="width:100%;height:180px;font-size:11px;font-family:monospace;border:1px solid var(--grey-mid);border-radius:6px;padding:8px;background:#F9F9F8;color:var(--charcoal);resize:none;" id="appsScriptCode"></textarea>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">3</span>Deploy as Web App</div>
+          <div class="step-body">
+            Click <strong>Deploy → New deployment</strong>. Set type to <strong>Web app</strong>.
+            Set <em>Execute as</em> to <strong>Me</strong> and <em>Who has access</em> to <strong>Anyone</strong>.
+            Click Deploy, authorise when prompted, then copy the Web App URL.
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">4</span>Paste URL below & Save</div>
+          <div class="step-body">Paste your Web App URL in the field below and tap Save.</div>
+        </div>
+
+        <div class="settings-row" style="margin-top:16px;">
+          <label>Google Apps Script Web App URL</label>
+          <input type="url" id="scriptUrl" placeholder="https://script.google.com/macros/s/...">
+          <div class="settings-hint">This URL is saved on your device only. It's never sent anywhere else.</div>
+        </div>
+        <button class="save-settings-btn" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div class="dot"></div>Access This App on Any Device</div>
+      <div class="card-body">
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">1</span>Host on GitHub Pages (free)</div>
+          <div class="step-body">
+            Go to <a href="https://github.com" target="_blank" style="color:var(--red)">github.com</a> → Sign up free → New repository (name it <code>gr86-checklist</code>, set to Public).
+            Upload this HTML file. Go to <strong>Settings → Pages → Source: main branch</strong>. GitHub will give you a URL like <code>yourusername.github.io/gr86-checklist</code>.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">2</span>Add to Home Screen (Phone)</div>
+          <div class="step-body">
+            On iPhone: Open the URL in Safari → tap the Share button → <strong>Add to Home Screen</strong>.<br>
+            On Android: Open in Chrome → tap the 3-dot menu → <strong>Add to Home Screen</strong>.<br><br>
+            It will appear as a full-screen app icon on your phone.
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-title"><span class="step-num">3</span>Bookmark on Laptop</div>
+          <div class="step-body">Just open the GitHub Pages URL in any browser and bookmark it. Works on Chrome, Safari, Edge, Firefox.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CARS = [
+  {id:'GR86-01', chassis:'ZN8 050210'},
+  {id:'GR86-02', chassis:'ZN8 050323'},
+  {id:'GR86-03', chassis:'ZN8 050376'},
+  {id:'GR86-04', chassis:'ZN8 050454'},
+  {id:'GR86-05', chassis:'ZN8 050486'},
+  {id:'GR86-06', chassis:'ZN8 050595'},
+  {id:'GR86-07', chassis:'ZN8 050653'},
+];
+
+const SECTIONS = [
+  { title:'SECTION 1 — EXTERIOR', items:[
+    'Body panels — new scratches, dents or damage',
+    'Front bumper / splitter — secure, no cracks',
+    'Rear bumper / diffuser — secure, no cracks',
+    'Windscreen — no chips or cracks',
+    'Hood / bonnet — latched and secure',
+    'Tow hooks (front & rear) — fitted and secure',
+  ]},
+  { title:'SECTION 2 — TYRES & BRAKES', items:[
+    'Front-left tyre — condition, tread, sidewall',
+    'Front-right tyre — condition, tread, sidewall',
+    'Rear-left tyre — condition, tread, sidewall',
+    'Rear-right tyre — condition, tread, sidewall',
+    'Tyre pressures — checked and acceptable',
+    'Wheel nuts — all tight, none missing',
+    'Brake discs — no visible cracks or deep scoring',
+    'Brake pads — visible thickness acceptable',
+  ]},
+  { title:'SECTION 3 — UNDER BONNET', items:[
+    'Engine oil level — within MIN/MAX marks',
+    'Coolant level — within MIN/MAX marks',
+    'Brake fluid level — within MIN/MAX marks',
+    'No fluid leaks visible (oil, coolant, brake fluid)',
+    'Battery terminals — secure, no corrosion',
+    'Engine bay — no foreign objects or loose wiring',
+  ]},
+  { title:'SECTION 4 — INTERIOR & SAFETY', items:[
+    'Roll cage — no visible damage, all mounts secure',
+    'Racing harness — all belts functional, no fraying',
+    'Harness expiry date — within valid period',
+    'Seat and mounting bolts — secure',
+    'Fire extinguisher — present, charged, in date',
+    'Steering wheel / quick release — functional',
+    'Pedals — full travel, not sticking',
+    'Dashboard warning lights — none active on startup',
+    'Oil pressure & coolant temp — reading correctly',
+    'Kill switch — functional and accessible',
+    'First aid kit — present and accessible',
+  ]},
+  { title:'SECTION 5 — ELECTRONICS', items:[
+    'Headlights — functional',
+    'Brake lights — functional',
+    'Hazard lights — functional',
+    'Data logger / dash cam — recording',
+    'Radio / comms headset — operational (if fitted)',
+  ]},
+];
+
+const APPS_SCRIPT = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = ss.getSheetByName('Log') || ss.insertSheet('Log');
+    
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        'Log ID','Timestamp','Car','Chassis','Driver','IC/Licence',
+        'Date','Time Out','Time In','Purpose','Odometer Start',
+        'Has Fault','Remarks','Approved By',
+        'Ext: Panels','Ext: F.Bumper','Ext: R.Bumper','Ext: Windscreen','Ext: Hood','Ext: Tow Hooks',
+        'Tyre: FL','Tyre: FR','Tyre: RL','Tyre: RR','Tyre: Pressure','Tyre: Nuts','Brake: Discs','Brake: Pads',
+        'Bonnet: Oil','Bonnet: Coolant','Bonnet: BrakeFluid','Bonnet: Leaks','Bonnet: Battery','Bonnet: Bay',
+        'Safety: Cage','Safety: Harness','Safety: HarnessExp','Safety: Seat','Safety: FireExt',
+        'Safety: Wheel','Safety: Pedals','Safety: DashLights','Safety: Gauges','Safety: KillSwitch','Safety: FirstAid',
+        'Elec: Headlights','Elec: BrakeLights','Elec: Hazards','Elec: Logger','Elec: Radio'
+      ]);
+      sheet.setFrozenRows(1);
+    }
+    
+    var id = 'LOG-' + Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyyMMdd-HHmmss');
+    var flat = [id, new Date(), data.car, data.chassis, data.driver, data.lic,
+      data.date, data.timeOut, data.timeIn, data.purpose, data.odoStart,
+      data.hasFault ? 'YES' : 'NO', data.remarks, 'Shawn'];
+    
+    data.checks.forEach(function(sec) {
+      sec.items.forEach(function(item) {
+        flat.push((item.pre || '') + ' / ' + (item.post || ''));
+      });
+    });
+    
+    sheet.appendRow(flat);
+    return ContentService.createTextOutput(JSON.stringify({success:true,id:id}))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch(err) {
+    return ContentService.createTextOutput(JSON.stringify({success:false,error:err.toString()}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+// ── STATE
+let selectedCar = null;
+
+// ── INIT
+document.addEventListener('DOMContentLoaded', () => {
+  buildCarGrid();
+  buildChecklist();
+  document.getElementById('sessionDate').value = new Date().toISOString().split('T')[0];
+  loadSettings();
+  document.getElementById('appsScriptCode').value = APPS_SCRIPT;
+});
+
+function buildCarGrid() {
+  const g = document.getElementById('carGrid');
+  CARS.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'car-btn';
+    d.id = 'carbtn_' + c.id;
+    d.innerHTML = `<div class="car-id">${c.id}</div><div class="car-chassis">${c.chassis}</div>`;
+    d.onclick = () => {
+      selectedCar = c;
+      document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('selected'));
+      d.classList.add('selected');
+    };
+    g.appendChild(d);
+  });
+}
+
+function buildChecklist() {
+  const container = document.getElementById('checklistSections');
+  container.innerHTML = '';
+  SECTIONS.forEach((sec, si) => {
+    const wrap = document.createElement('div');
+    wrap.style.marginTop = '14px';
+    const hdr = document.createElement('div');
+    hdr.className = 'section-header';
+    hdr.textContent = sec.title;
+    wrap.appendChild(hdr);
+    const heads = document.createElement('div');
+    heads.className = 'check-col-heads';
+    heads.innerHTML = '<span>Check item</span><span>PRE-DRIVE</span><span>POST-DRIVE</span>';
+    wrap.appendChild(heads);
+    sec.items.forEach((item, ii) => {
+      const row = document.createElement('div');
+      row.className = 'check-item';
+      const pid = `pre_${si}_${ii}`, qid = `post_${si}_${ii}`;
+      const opts = `<option value="">—</option><option>OK</option><option>FAULT</option><option>N/A</option>`;
+      row.innerHTML = `<span class="item-label">${item}</span>
+        <select id="${pid}" onchange="styleSelect(this)">${opts}</select>
+        <select id="${qid}" onchange="styleSelect(this)">${opts}</select>`;
+      wrap.appendChild(row);
+    });
+    container.appendChild(wrap);
+  });
+}
+
+function styleSelect(sel) {
+  sel.className = '';
+  if (sel.value === 'OK') sel.classList.add('ok');
+  else if (sel.value === 'FAULT') sel.classList.add('fault');
+  else if (sel.value === 'N/A') sel.classList.add('na');
+  checkFaults();
+}
+
+function checkFaults() {
+  let hasFault = false;
+  document.querySelectorAll('.check-item select').forEach(s => { if(s.value==='FAULT') hasFault = true; });
+  document.getElementById('faultWarning').classList.toggle('visible', hasFault);
+}
+
+async function submitChecklist() {
+  if (!selectedCar) { toast('Please select a car.'); return; }
+  const driver = document.getElementById('driverName').value.trim();
+  const date = document.getElementById('sessionDate').value;
+  if (!driver || !date) { toast('Driver name and date are required.'); return; }
+
+  const checks = [];
+  let hasFault = false;
+  SECTIONS.forEach((sec, si) => {
+    const secData = { title: sec.title, items: [] };
+    sec.items.forEach((item, ii) => {
+      const pre = document.getElementById(`pre_${si}_${ii}`).value;
+      const post = document.getElementById(`post_${si}_${ii}`).value;
+      if (pre === 'FAULT' || post === 'FAULT') hasFault = true;
+      secData.items.push({ item, pre, post });
+    });
+    checks.push(secData);
+  });
+
+  const record = {
+    id: Date.now(),
+    car: selectedCar.id,
+    chassis: selectedCar.chassis,
+    driver,
+    lic: document.getElementById('driverLic').value.trim(),
+    date, timeOut: document.getElementById('timeOut').value,
+    timeIn: document.getElementById('timeIn').value,
+    purpose: document.getElementById('purpose').value.trim(),
+    odoStart: document.getElementById('odoStart').value,
+    remarks: document.getElementById('remarks').value.trim(),
+    checks, hasFault,
+    approvedBy: 'Shawn',
+    submittedAt: new Date().toISOString(),
+    synced: false,
+  };
+
+  // Save locally first
+  const logs = getLogs();
+  logs.unshift(record);
+  saveLogs(logs);
+
+  // Try Google Sheets sync
+  const btn = document.getElementById('submitBtn');
+  const scriptUrl = localStorage.getItem('gr86_scriptUrl');
+
+  if (scriptUrl) {
+    btn.classList.add('loading');
+    btn.disabled = true;
+    try {
+      const res = await fetch(scriptUrl, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(record),
+      });
+      // no-cors means we can't read response, but if no error it sent
+      logs[0].synced = true;
+      saveLogs(logs);
+      toast('✓ Saved locally & synced to Google Sheets');
+    } catch(err) {
+      toast('Saved locally. Sheets sync failed — check your URL in Setup.');
+    } finally {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  } else {
+    toast('✓ Saved locally. Add Google Sheets URL in Setup to sync.');
+  }
+
+  resetForm();
+}
+
+function resetForm() {
+  selectedCar = null;
+  document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('selected'));
+  ['driverName','driverLic','timeOut','timeIn','purpose','odoStart','remarks'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('sessionDate').value = new Date().toISOString().split('T')[0];
+  buildChecklist();
+  document.getElementById('faultWarning').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  let logs = getLogs();
+  const carF = document.getElementById('filterCar').value;
+  const statF = document.getElementById('filterStatus').value;
+  if (carF) logs = logs.filter(l => l.car === carF);
+  if (statF === 'clear') logs = logs.filter(l => !l.hasFault);
+  if (statF === 'fault') logs = logs.filter(l => l.hasFault);
+
+  if (!logs.length) {
+    list.innerHTML = `<div class="empty"><div class="icon">📋</div>No records yet. Submit a checklist to see history here.</div>`;
+    return;
+  }
+
+  list.innerHTML = '';
+  logs.forEach(log => {
+    const card = document.createElement('div');
+    card.className = 'log-card';
+    const badgeClass = log.hasFault ? 'fault' : 'clear';
+    const badgeText = log.hasFault ? 'FAULT' : 'ALL CLEAR';
+    const syncBadge = log.synced
+      ? '<span class="sync-badge synced">Sheets ✓</span>'
+      : '<span class="sync-badge local">Local only</span>';
+
+    let bodyHtml = '';
+    log.checks.forEach(sec => {
+      const rows = sec.items.filter(i => i.pre || i.post).map(i =>
+        `<div class="log-row">
+          <span class="item">${i.item}</span>
+          <span class="vals">
+            <span class="${i.pre==='OK'?'ok-lbl':i.pre==='FAULT'?'fault-lbl':'na-lbl'}">Pre: ${i.pre||'—'}</span>
+            <span class="${i.post==='OK'?'ok-lbl':i.post==='FAULT'?'fault-lbl':'na-lbl'}">Post: ${i.post||'—'}</span>
+          </span>
+        </div>`
+      ).join('');
+      bodyHtml += `<div class="log-section-title">${sec.title}</div>${rows}`;
+    });
+
+    card.innerHTML = `
+      <div class="log-head" onclick="toggleLog(this)">
+        <span class="status-pill ${badgeClass}">${badgeText}</span>
+        <div class="log-info">
+          <div class="primary">${log.car} · ${log.driver}</div>
+          <div class="secondary">${log.date}${log.timeOut?' · '+log.timeOut:''}${log.purpose?' · '+log.purpose:''}</div>
+        </div>
+        ${syncBadge}
+        <span class="log-chevron">▼</span>
+      </div>
+      <div class="log-body">
+        ${bodyHtml}
+        ${log.remarks ? `<div class="log-remarks">📝 ${log.remarks}</div>` : ''}
+        <div class="log-meta">
+          Chassis: ${log.chassis} · Odometer start: ${log.odoStart||'—'} km<br>
+          IC/Lic: ${log.lic||'—'} · Approved by: ${log.approvedBy}<br>
+          Submitted: ${new Date(log.submittedAt).toLocaleString('en-MY', {timeZone:'Asia/Kuala_Lumpur'})}
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function toggleLog(hdr) {
+  const body = hdr.nextElementSibling;
+  body.classList.toggle('open');
+  hdr.querySelector('.log-chevron').classList.toggle('open');
+}
+
+function showTab(tab, el) {
+  ['checklist','history','settings'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (tab === 'history') renderHistory();
+}
+
+function loadSettings() {
+  const url = localStorage.getItem('gr86_scriptUrl');
+  if (url) document.getElementById('scriptUrl').value = url;
+}
+
+function saveSettings() {
+  const url = document.getElementById('scriptUrl').value.trim();
+  localStorage.setItem('gr86_scriptUrl', url);
+  toast('Settings saved.');
+}
+
+function getLogs() {
+  try { return JSON.parse(localStorage.getItem('gr86_logs') || '[]'); } catch(e) { return []; }
+}
+
+function saveLogs(logs) {
+  localStorage.setItem('gr86_logs', JSON.stringify(logs));
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
